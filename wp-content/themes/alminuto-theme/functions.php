@@ -1466,6 +1466,7 @@ function alminuto_theme_facebook_url_embed( $url, $wrapper_class = 'am-post-embe
 
 	return '<div class="' . esc_attr( $wrapper_class ) . ' am-fb-embed" data-fb-href="' . esc_url( $direct_url ) . '">'
 		. '<iframe class="am-fb-iframe" src="' . esc_url( $embed_src ) . '" '
+		. 'loading="lazy" '
 		. 'style="border:none;overflow:hidden;width:100%;height:100%" '
 		. 'scrolling="no" '
 		. 'frameborder="0" '
