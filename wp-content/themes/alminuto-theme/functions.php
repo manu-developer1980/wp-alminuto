@@ -31,7 +31,7 @@ function alminuto_theme_send_security_headers() {
 	$csp .= "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; ";
 	$csp .= "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://web.facebook.com https://players.brightcove.net https://*.fbcdn.net https://www.ivoox.com https://*.ivoox.com; ";
 	$csp .= "media-src 'self' https://*.fbcdn.net https://*.ivoox.com data: blob:; ";
-	$csp .= "connect-src 'self' https://www.youtube.com https://www.facebook.com https://*.facebook.com https://connect.facebook.net https://*.fbcdn.net https://www.googletagmanager.com https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.google.es https://www.googleadservices.com; ";
+	$csp .= "connect-src 'self' https://www.youtube.com https://www.facebook.com https://*.facebook.com https://connect.facebook.net https://*.fbcdn.net https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.google.es https://www.googleadservices.com; ";
 	$csp .= "frame-ancestors 'self'; ";
 	$csp .= "base-uri 'self'; ";
 	$csp .= "form-action 'self'; ";
@@ -1262,7 +1262,7 @@ function alminuto_theme_youtube_embed_html( $value ) {
 	}
 
 	$src = 'https://www.youtube-nocookie.com/embed/' . rawurlencode( $id );
-	$iframe = '<iframe src="' . esc_url( $src ) . '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-presentation allow-popups" title="YouTube"></iframe>';
+	$iframe = '<iframe src="' . esc_url( $src ) . '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups" title="YouTube"></iframe>';
 	return '<div class="am-post-embed">' . $iframe . '</div>';
 }
 
